@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "vidamobs",
+  "version": "${version}",
+  "name": "Vida de Mobs",
+  "description": "Muestra la vida de los mobs encima de ellos.",
+  "environment": "client",
+  "entrypoints": { "client": ["es.vidamobs.VidaMobs"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}
