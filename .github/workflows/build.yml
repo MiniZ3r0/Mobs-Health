@@ -9,9 +9,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: chmod +x gradlew && ./gradlew build
-        working-directory: vidamobs
+      - name: Compilar
+        run: |
+          encontrados=$(find . -name gradlew)
+          if [ -z "$encontrados" ]; then
+            echo "No encuentro gradlew. Archivos subidos:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          for f in $encontrados; do
+            (cd "$(dirname "$f")" && chmod +x gradlew && ./gradlew build)
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: vidamobs-jar
-          path: vidamobs/build/libs/*.jar
+          name: mods-jar
+          path: '**/build/libs/*.jar'
